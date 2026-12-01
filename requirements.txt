@@ -1,0 +1,12 @@
+torch>=2.1
+numpy
+pandas
+tqdm
+matplotlib
+datasets
+transformers>=4.40
+peft>=0.10
+accelerate
+sentencepiece
+protobuf
+scikit-learn

@@ -5,13 +5,13 @@ for SAiDL inductions
 
 ```text
 .
-├── core ml
+├── core_ml
 │   ├── attention_variants.py
 │   ├── config.py
 │   ├── conv_variants.py
 │   ├── eval_extrap.py
 │   ├── metrics
-│   │   ├── attention variants
+│   │   ├── attention_variants
 │   │   │   ├── baseline.jsonl
 │   │   │   ├── linear_1024.jsonl
 │   │   │   ├── linear_2048.jsonl
@@ -22,11 +22,11 @@ for SAiDL inductions
 │   │   │   ├── slidingwindow_1024.jsonl
 │   │   │   ├── slidingwindow_2048.jsonl
 │   │   │   └── slidingwindow_512.jsonl
-│   │   ├── convolution
+│   │   ├── conv_hybrid
 │   │   │   ├── alibi_sliding_1024.jsonl
 │   │   │   ├── alibi_sliding_2048.jsonl
 │   │   │   └── alibi_sliding_512.jsonl
-│   │   └── positional encoding
+│   │   └── positional_encoding
 │   │       ├── test
 │   │       │   └── extrap_eval_results.jsonl
 │   │       └── train_512
@@ -37,7 +37,7 @@ for SAiDL inductions
 │   ├── positional_encodings.py
 │   ├── SAiDL_CoreML_Final.ipynb
 │   └── train.py
-├── sparsity and optimization
+├── peft
 │   ├── lora_sora_task3.png
 │   ├── peft_comparison_summary.jsonl
 │   ├── peft_training_results.jsonl
