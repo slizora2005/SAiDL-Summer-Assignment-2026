@@ -119,13 +119,13 @@ def main():
         print(f"{'─'*55}")
         print(f"  Run: {run_dir.name}")
 
-        ckpt = torch.load(ckpt_path, map_location=device)
+        ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
         saved_cfg = ckpt["config"]
 
         # Rebuild config from saved values, keeping seq_len flexible
         cfg = get_config(**{
             k: v for k, v in saved_cfg.items()
-            if k != "seq_len"   # we'll override per eval
+            if k != "seq_len" and not k.startswith("_")   # seq_len is overridden per eval
         })
         cfg.device = str(device)
 
@@ -162,7 +162,8 @@ def main():
             state = ckpt["model"]
             state = {k: v for k, v in state.items() if k != "pos_encoding.pe"}
             missing, unexpected = model.load_state_dict(state, strict=False)
-            other_issues = [k for k in missing + unexpected if "pos_encoding" not in k]
+            other_issues = [k for k in missing + unexpected
+                            if "pos_encoding" not in k and "_pe_module" not in k]
             if other_issues:
                 print(f"  [warn] unexpected mismatches: {other_issues}")
 
